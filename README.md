@@ -16,14 +16,14 @@ The same codebase runs in both places. One setting switches storage; Gemini foll
 
 | | Laptop | Google Cloud |
 | --- | --- | --- |
-| How | `python main.py` + `npm run dev` | Cloud Run (`docs/deploy-gcp.md`) |
+| How | `python main.py` with npm installed | Cloud Run (`docs/deploy-gcp.md`) |
 | Storage | `STORAGE_BACKEND=sqlite` | `STORAGE_BACKEND=firestore` |
 | Gemini | `GEMINI_API_KEY` (AI Studio) | Leave the key empty; Vertex uses `GOOGLE_CLOUD_PROJECT` + the Cloud Run service account |
 | Optional provider | `LLM_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL` (Groq); `LLM_PROVIDER=huggingface`, `HF_TOKEN`, `HF_MODEL` (HF Inference Providers); or `XAI_API_KEY` + `GROK_MODEL` for shared-call fallback | Store the selected provider key in Secret Manager if enabled |
 | Secrets | `.env` (gitignored) | Secret Manager |
 | Data | `data/agentos.db` | Firestore (survives scale-to-zero) |
 
-Repository: [umangvijay/AgentOS-an-Automation-tool](https://github.com/umangvijay/AgentOS-an-Automation-tool)
+Repository: [umangvijay/VeyRune](https://github.com/umangvijay/VeyRune)
 
 ## Features
 
@@ -170,14 +170,17 @@ Local stores: `data/agentos.db` (users, runs, tasks, MCP registry), vault cipher
 ## Quick start
 
 ```bash
-cd AgentOS
+git clone https://github.com/umangvijay/VeyRune.git
+cd VeyRune
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium
-cp .env.example .env   # set GEMINI_API_KEY
+# Create a local .env file in this directory if it does not exist.
+# Set GEMINI_API_KEY in .env before starting the launcher.
 .venv/bin/python main.py
-cd frontend && npm install && npm run dev
 ```
+
+The [launcher](main.py) starts the API and the frontend when Node.js and npm are available. Keep the terminal open and use Ctrl+C to stop both services.
 
 - App: http://localhost:3000
 - API: http://127.0.0.1:8000
