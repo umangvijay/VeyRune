@@ -223,3 +223,7 @@ Set `LLM_PROVIDER=groq` and `GROQ_API_KEY` or `LLM_PROVIDER=huggingface` and `HF
 - The current system is not yet enterprise production-ready. Review the
   verified controls, known gaps, and release gates in
   [docs/production-readiness.md](docs/production-readiness.md).
+
+## License
+
+The [MIT License](LICENSE) covers Umang Vijay’s original code and accompanying documentation. Third-party code, models, datasets, trademarks and other assets retain their respective terms.
