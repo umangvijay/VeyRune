@@ -1,6 +1,6 @@
-> **Deploy Veyrune:** Follow the [Google Cloud + Vertex AI deployment guide](docs/deploy-gcp.md). It covers a non-upgraded $300 trial, API, pull worker, frontend, secrets, and live verification. [Current readiness and remaining gates](docs/production-readiness.md).
+# VeyRune
 
-# AgentOS
+A separate AgentOS-based workspace for planning tasks, building MCP tools and tracking agent execution. [Readiness notes](docs/production-readiness.md).
 
 **Tell it what you want. It builds the tools and does the work.**
 
@@ -169,9 +169,21 @@ Local stores: `data/agentos.db` (users, runs, tasks, MCP registry), vault cipher
 
 ## Quick start
 
+Exercise the MCP circuit breaker on your laptop with Python 3.12. These tests use a simulated clock and need no provider, secrets or running server.
+
 ```bash
 git clone https://github.com/umangvijay/VeyRune.git
 cd VeyRune
+python3 -m unittest discover -s backend/tests -p 'test_recovery_window.py' -v
+```
+
+The tests check that status collection completes and that the first recovery request counts against the half-open limit. If discovery finds no tests, run the command from the repository root.
+
+### Optional full application
+
+Hosted providers and infrastructure can incur charges. Leave credentials unset and skip the launcher for offline testing.
+
+```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium
@@ -186,7 +198,7 @@ The [launcher](main.py) starts the API and the frontend when Node.js and npm are
 - API: http://127.0.0.1:8000
 - In-app docs: http://localhost:3000/docs
 
-Set `LLM_PROVIDER=groq` and `GROQ_API_KEY` or `LLM_PROVIDER=huggingface` and `HF_TOKEN` to use those OpenAI-compatible providers for shared model calls and ADK planner/orchestrator tasks. Hugging Face routes through `https://router.huggingface.co/v1`; use a hosted model ID such as `openai/gpt-oss-120b` in `HF_MODEL` (no model upload to this code repository is needed). For Gemini use `LLM_PROVIDER=gemini` with `GEMINI_API_KEY`; for GCP Vertex use `LLM_PROVIDER=vertex` and the configured project/service account. In `auto` mode Gemini takes precedence, then Vertex, Groq, and Hugging Face. Do not commit local environment files. Cloud Run + Vertex + the $100 kill switch: [docs/deploy-gcp.md](docs/deploy-gcp.md).
+Set `LLM_PROVIDER=groq` and `GROQ_API_KEY` or `LLM_PROVIDER=huggingface` and `HF_TOKEN` to use those OpenAI-compatible providers for shared model calls and ADK planner/orchestrator tasks. Hugging Face routes through `https://router.huggingface.co/v1`; use a hosted model ID such as `openai/gpt-oss-120b` in `HF_MODEL` (no model upload to this code repository is needed). For Gemini use `LLM_PROVIDER=gemini` with `GEMINI_API_KEY`; for GCP Vertex use `LLM_PROVIDER=vertex` and the configured project/service account. In `auto` mode Gemini takes precedence, then Vertex, Groq, and Hugging Face. Do not commit local environment files. See [optional deployment notes](docs/deploy-gcp.md) for cost-sensitive infrastructure.
 
 ## Docs
 
@@ -197,7 +209,7 @@ Set `LLM_PROVIDER=groq` and `GROQ_API_KEY` or `LLM_PROVIDER=huggingface` and `HF
 - [Security](docs/SECURITY.md)
 - [Production readiness and improvement plan](docs/production-readiness.md)
 - [Environment setup](docs/environment-setup.md)
-- [Google Cloud deploy](docs/deploy-gcp.md) — redeem credits, Vertex Gemini (no API key), Cloud Run, **$100 kill switch**
+- [Optional hosted deployment](docs/deploy-gcp.md) can incur charges and is outside the offline setup.
 - [Diagrams](docs/diagrams/)
 
 ## Honest limits
