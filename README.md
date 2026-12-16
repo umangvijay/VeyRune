@@ -1,12 +1,16 @@
 # VeyRune
 
-A separate AgentOS-based workspace for planning tasks, building MCP tools and tracking agent execution. [Readiness notes](docs/production-readiness.md).
+VeyRune is an AgentOS-based workspace for following a task from a plain-language goal to a live execution timeline. It connects a Next.js interface to FastAPI, an MCP tool catalog and a workflow engine.
 
-**Tell it what you want. It builds the tools and does the work.**
+[Quick start](#quick-start) · [Architecture](#architecture) · [Data flow](#data-flow) · [Readiness notes](docs/production-readiness.md)
 
-AgentOS is an autonomous AI workspace. You describe an outcome in plain language. A planner turns that into a DAG of tasks. If the tools needed to finish the work do not exist yet, the MCP factory **builds them**, probes them live, registers them, and the orchestrator continues in the same run.
+## Follow a tool call
 
-It is not a chatbot with canned replies. Runs hit live HTTP APIs, a real browser, site health checks, an encrypted vault, resume generation, and an action timeline of what the agents actually did.
+1. **Plan.** The planner breaks the goal into tasks and records which tasks depend on earlier results.
+2. **Execute.** The orchestrator looks up a tool in the MCP catalog. The connector factory can generate missing integrations.
+3. **Observe.** The engine streams events back to the interface through server-sent events. Use the timeline to follow the run when a tool pauses or fails.
+
+For a first look at recovery, use the [offline circuit breaker example](#quick-start). It simulates time so you can inspect the first retry after a failure without waiting for a real service to recover. The full application can call external services and requires separate configuration.
 
 **Stack:** Next.js (port 3000) · FastAPI (port 8000) · SQLite locally · Firestore on Cloud Run · Gemini (AI Studio key locally, or Vertex on GCP).
 
